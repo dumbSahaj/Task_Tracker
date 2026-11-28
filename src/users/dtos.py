@@ -5,3 +5,7 @@ class UserSchema(BaseModel):
     username:str
     enc_password:str
     email:str
+
+class LoginSchema(BaseModel):
+    username:str
+    enc_password:str
