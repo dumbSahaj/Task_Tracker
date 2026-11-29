@@ -9,3 +9,9 @@ class UserSchema(BaseModel):
 class LoginSchema(BaseModel):
     username:str
     enc_password:str
+
+class UserResponse(BaseModel):
+    name:str
+    username:str
+    email:str
+    id:int

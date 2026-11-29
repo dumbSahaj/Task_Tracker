@@ -1,11 +1,12 @@
 from src.users.dtos import UserSchema
 from src.users.models import UserModel
 from sqlalchemy.orm import Session
-from fastapi import HTTPException, status
+from fastapi import HTTPException, status, Request
 from pwdlib import PasswordHash
 import jwt
 from src.utils.settings import settings
 from datetime import datetime,timedelta
+from jwt.exceptions import InvalidTokenError
 
 password_hash = PasswordHash.recommended()
 
@@ -49,7 +50,26 @@ def login(body:UserSchema,db:Session):
 
     exp_time = datetime.now()+timedelta(minutes=settings.EXP_TIME)
     
-    token = jwt.encode({"_id":user.id ,"exp":exp_time}, settings.SECRET_KEY, settings.ALGORITHM)
+    token = jwt.encode({"_id":user.id ,"exp":exp_time.timestamp()}, settings.SECRET_KEY, settings.ALGORITHM)
 
 
     return {"message":"login success..","token":token}
+
+def is_authenticated(request:Request, db :Session):
+    try: 
+        token = request.headers.get("authorization")
+        if not token:
+            raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="unauth nigg..")
+        token = token.split(" ")[-1]
+
+        data = jwt.decode(token,settings.SECRET_KEY, settings.ALGORITHM )
+
+        user_id = data.get("_id")
+    
+        user = db.query(UserModel).filter(UserModel.id == user_id).first()
+        if not user:
+            raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="who are u again?")
+
+        return user
+    except:
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="either invalid token or ur time's up nig..")
