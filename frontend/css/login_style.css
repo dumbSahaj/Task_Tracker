@@ -1,0 +1,142 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #29272D;
+    font-family: 'Poppins', sans-serif;
+
+    
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container{
+    width: 380px;
+    padding: 40px;
+    background: #29272D;
+    border-radius: 25px;
+    
+    box-shadow:
+        10px 10px 20px #1B1A1F,
+        -10px -10px 20px #39373E,
+        inset 5px 5px 10px #39373E,
+        inset -5px -5px 10px #1B1A1F;
+}
+
+input::placeholder {
+  color: #825F87 ;
+  font-weight: bold;
+  font-size: 17px;
+  opacity: 1; 
+}
+.container h1 {
+    text-align: center;
+
+    color: #D4AF37;
+
+    font-size: 32px;
+
+    margin-bottom: 35px;
+}
+.input-group{
+    margin-bottom: 25px;
+}
+.input-group label {
+
+    display: block;
+    color: #825F87;
+    font-size: 16px;
+
+    font-weight: bold;
+
+    margin-bottom: 10px;
+}
+.input-group input {
+    width: 100%;
+
+    padding: 13px;
+
+    border: none;
+    outline: none;
+
+    border-radius: 12px;
+
+    background: #29272D;
+
+    font-size: 16px;
+
+    color: #825F87;
+
+    box-shadow:
+        inset 5px 5px 10px #1B1A1F,
+        inset -5px -5px 10px #39373E;
+}
+.container button {
+    width: 100%;
+
+    padding: 14px;
+
+    border: none;
+
+    border-radius: 30px;
+
+    background: #D4AF37;
+
+    color: #29272D;
+
+    font-size: 18px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    box-shadow:
+        4px 4px 10px #AE8D26,
+        -4px -4px 10px #F0CB59,
+        inset -6px -6px 12px #AE8D26,
+        inset 6px 6px 12px #F0CB59;
+
+    transition: 0.3s;
+}
+.container button:hover {
+    transform: translateY(-3px);
+}
+
+.container button:active {
+    transform: translateY(1px);
+
+    box-shadow:
+        inset 4px 4px 8px #AD8949,
+        inset -4px -4px 8px #F0CC83;
+}
+.signup {
+    text-align: center;
+
+    margin-top: 30px;
+
+    color: #825F87;
+
+    font-size: 14px;
+}
+
+.signup a {
+    color: #D4AF37;
+
+    text-decoration: none;
+
+    font-weight: bold;
+}
+@media (max-width: 450px) {
+
+    .container {
+        width: 90%;
+        padding: 30px 25px;
+    }
+
+}
