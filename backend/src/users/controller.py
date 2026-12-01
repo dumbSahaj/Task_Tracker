@@ -41,8 +41,8 @@ async def register(body:UserSchema,db:Session):
     db.commit()
     db.refresh(new_user)
 
-    res = await send_email([new_user.email])
-    print(res)
+    ## res = await send_email([new_user.email]) ## mail sending is not working properly so commented it for now
+    ## print(res)
 
     return {"status":"registration success"}
 
