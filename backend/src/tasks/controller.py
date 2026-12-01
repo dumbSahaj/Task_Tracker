@@ -59,7 +59,7 @@ def update_task(task_id : int , body: TaskSchema , db :Session, user:UserModel):
 def delete_task(task_id:int,db:Session,user=UserModel):
     one_task = db.query(TaskModel).get(task_id)
     if not one_task:
-        return HTTPException(404,detail="Task ID is incorrect")
+        raise HTTPException(404,detail="Task ID is incorrect")
 
     if one_task.user_id != user.id:
         raise HTTPException(404, detail="action not allowed")

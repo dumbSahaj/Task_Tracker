@@ -1,4 +1,4 @@
-from src.users.dtos import UserSchema
+from src.users.dtos import UserSchema,LoginSchema
 from src.users.models import UserModel
 from sqlalchemy.orm import Session
 from fastapi import HTTPException, status, Request
@@ -45,7 +45,7 @@ async def register(body:UserSchema,db:Session):
 
     return {"status":"registration success"}
 
-def login(body:UserSchema,db:Session):
+def login(body:LoginSchema,db:Session):
     user = db.query(UserModel).filter(UserModel.username == body.username).first()
     if not user:
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, detail="wrong username" )
