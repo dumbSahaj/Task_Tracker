@@ -540,6 +540,72 @@ body {
         inset -3px -3px 6px #45434B;
 }
 
+.settings-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 25px;
+    margin-top: 20px;
+    border-radius: 15px;
+    background: #29272D;
+    box-shadow:
+        4px 4px 8px #1B1A1F,
+        -4px -4px 8px #39373E,
+        inset -4px -4px 8px #1B1A1F,
+        inset 4px 4px 8px #39373E;
+}
+
+.settings-info h3 {
+    margin-bottom: 8px;
+}
+
+.settings-info p {
+    color: #aaa;
+    font-size: 13px;
+}
+
+#deleteAccountBtn {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    background: #825F87;
+    color: white;
+    font-family: inherit;
+    cursor: pointer;
+    box-shadow:
+        4px 4px 8px #1B1A1F,
+        -4px -4px 8px #39373E,
+        inset -10px -10px 8px #684B6D,
+        inset 4px 4px 8px #A17FA6;
+}
+
+#deleteAccountBtn:hover {
+    background: #684B6D;
+}
+
+#logoutBtn {
+    background: #825F87;
+    color: #fff;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 600;
+    transition: 0.3s;
+    box-shadow:
+        4px 4px 8px #1B1A1F,
+        -4px -4px 8px #39373E,
+        inset -10px -10px 8px #684B6D,
+        inset 4px 4px 8px #A17FA6;
+}
+
+#logoutBtn:hover {
+    background: #684B6D;
+    transform: translateY(-2px);
+}
+
 @media (max-width: 500px) {
 
     .modal {
@@ -582,6 +648,7 @@ body {
     }
 
 }
+
 
 /*Colour	Base	Light shadow	Dark shadow
 Charcoal	#29272D	#39373E	#1B1A1F

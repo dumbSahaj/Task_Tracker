@@ -1,25 +1,32 @@
 
 const API_BASE_URL = "http://127.0.0.1:8000";
 
-// Common function for communicating with FastAPI
-async function apiRequest(endpoint, options = {}) {
 
+export async function apiRequest(endpoint, options = {}) {
+
+    // Get JWT token from browser storage
     const token = localStorage.getItem("token");
 
+
+    // Prepare request headers
     const headers = {
         ...options.headers
     };
 
-    // Add JSON content type when sending a body
+
+    // Set JSON content type if request has a body
     if (options.body) {
         headers["Content-Type"] = "application/json";
     }
 
-    // Attach JWT if available
+
+    // Attach JWT token if available
     if (token) {
         headers["Authorization"] = `Bearer ${token}`;
     }
 
+
+    // Send request to FastAPI
     const response = await fetch(
         `${API_BASE_URL}${endpoint}`,
         {
@@ -28,14 +35,16 @@ async function apiRequest(endpoint, options = {}) {
         }
     );
 
-    // Handle unsuccessful responses
+
+    // Convert response into JavaScript object
     const data = await response.json();
 
+
+    // Handle errors
     if (!response.ok) {
-        throw new Error(
-            data.detail || "Something went wrong"
-        );
+        throw new Error(data.detail || "Something went wrong");
     }
+
 
     return data;
 }
