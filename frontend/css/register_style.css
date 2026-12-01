@@ -61,7 +61,8 @@ input::placeholder {
     width: 100%;
 
     padding: 13px;
-
+    font-size: 16px;
+    font-weight: bold;
     border: none;
     outline: none;
 
@@ -76,6 +77,12 @@ input::placeholder {
     box-shadow:
         inset 5px 5px 10px #1B1A1F,
         inset -5px -5px 10px #39373E;
+}
+.input-group input:focus {
+    box-shadow:
+        inset 3px 3px 7px #1B1A1F,
+        inset -3px -3px 7px #39373E,
+        0 0 0 2px #825F87;
 }
 .container button {
     width: 100%;
