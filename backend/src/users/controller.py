@@ -9,6 +9,7 @@ from datetime import datetime,timedelta
 from jwt.exceptions import InvalidTokenError
 from src.utils.mail import send_email
 
+
 password_hash = PasswordHash.recommended()
 
 def get_password_hash(password):
@@ -78,3 +79,9 @@ def is_authenticated(request:Request, db :Session):
         return user
     except:
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="either invalid token or ur time's up nig..")
+
+def delete_user(db:Session, user:UserModel):
+    user_to_go = db.query(UserModel).get(user.id)
+    db.delete(user_to_go)
+    db.commit()
+    return {"message":"user deleted sucess"}
